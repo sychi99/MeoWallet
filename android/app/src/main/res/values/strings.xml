@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MeoWallet</string>
+    <string name="title_activity_main">MeoWallet</string>
+    <string name="widget_description">Saldo, pengeluaran, pemasukan &amp; akses cepat Scan QRIS MeoWallet</string>
+    <string name="package_name">id.my.archiella.duitbot</string>
+    <string name="custom_url_scheme">id.my.archiella.duitbot</string>
+</resources>

@@ -1,0 +1,133 @@
+{
+  "_comment": "Pterodactyl Panel Egg (PTDL_v2) for DuitBot — Discord Finance Tracker + Web Dashboard",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2026-12-13T04:00:00+00:00",
+  "name": "DuitBot (Node.js Discord Finance + Dashboard)",
+  "author": "duitbot@local",
+  "description": "Aplikasi pemantau keuangan pribadi terintegrasi Discord (discord.js v14) + Web Dashboard interaktif dengan SQLite bawaan Node.js.",
+  "features": null,
+  "docker_images": {
+    "Node.js 24 (Recommended)": "ghcr.io/parkervcp/yolks:nodejs_24",
+    "Node.js 22": "ghcr.io/parkervcp/yolks:nodejs_22"
+  },
+  "file_denylist": [],
+  "startup": "if [[ ! -d node_modules ]]; then npm install --no-audit --no-fund; fi; if [[ ! -f dist/server/index.js ]]; then npm run build; fi; node index.js",
+  "config": {
+    "files": "{}",
+    "startup": "{\r\n    \"done\": \"DuitBot API & Dashboard listening\"\r\n}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/bash\nmkdir -p /mnt/server\ncd /mnt/server\necho 'Upload file DuitBot atau hubungkan Git repo, lalu klik Start.'\n",
+      "container": "ghcr.io/parkervcp/installers:debian",
+      "entrypoint": "bash"
+    }
+  },
+  "variables": [
+    {
+      "name": "Dashboard Password",
+      "description": "Password untuk mengunci akses Web Dashboard di IP publik VPS. Sangat disarankan diisi!",
+      "env_variable": "DASHBOARD_PASSWORD",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:128",
+      "field_type": "text"
+    },
+    {
+      "name": "Discord Bot Token",
+      "description": "Bot Token resmi dari Discord Developer Portal (biarkan kosong untuk mode Sandbox Dashboard lokal).",
+      "env_variable": "DISCORD_BOT_TOKEN",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:200",
+      "field_type": "text"
+    },
+    {
+      "name": "Discord Client ID",
+      "description": "Application / Client ID bot untuk sinkronisasi Slash Command (/catat, /ringkasan, dll).",
+      "env_variable": "DISCORD_CLIENT_ID",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:64",
+      "field_type": "text"
+    },
+    {
+      "name": "Discord Guild ID",
+      "description": "ID server Discord pribadi Anda agar slash command muncul instan.",
+      "env_variable": "DISCORD_GUILD_ID",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:64",
+      "field_type": "text"
+    },
+    {
+      "name": "Discord Finance Channel ID",
+      "description": "ID channel #keuangan tempat bot membaca perintah !catat & pesan bebas.",
+      "env_variable": "DISCORD_FINANCE_CHANNEL_ID",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:64",
+      "field_type": "text"
+    },
+    {
+      "name": "Seed Demo Data",
+      "description": "Isi data contoh awal saat database masih kosong (true atau false).",
+      "env_variable": "SEED_DEMO_DATA",
+      "default_value": "true",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|in:true,false",
+      "field_type": "text"
+    },
+    {
+      "name": "Default Currency",
+      "description": "Mata uang bawaan (IDR, USD, atau SGD).",
+      "env_variable": "DEFAULT_CURRENCY",
+      "default_value": "IDR",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|in:IDR,USD,SGD",
+      "field_type": "text"
+    },
+    {
+      "name": "Default Timezone",
+      "description": "Zona waktu default pengguna (contoh: Asia/Jakarta).",
+      "env_variable": "DEFAULT_TIMEZONE",
+      "default_value": "Asia/Jakarta",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:64",
+      "field_type": "text"
+    },
+    {
+      "name": "Default Language",
+      "description": "Bahasa bawaan bot & dashboard (id atau en).",
+      "env_variable": "DEFAULT_LANGUAGE",
+      "default_value": "id",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|in:id,en",
+      "field_type": "text"
+    },
+    {
+      "name": "Auto Daily Backup",
+      "description": "Backup SQLite harian otomatis ke folder data/backups/ dengan retensi 14 hari.",
+      "env_variable": "AUTO_BACKUP",
+      "default_value": "true",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|in:true,false",
+      "field_type": "text"
+    }
+  ]
+}

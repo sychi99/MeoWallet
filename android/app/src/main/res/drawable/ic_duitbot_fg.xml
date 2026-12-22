@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Emerald rounded wallet/bot badge -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M34,26 L74,26 A10,10 0 0,1 84,36 L84,72 A10,10 0 0,1 74,82 L34,82 A10,10 0 0,1 24,72 L24,36 A10,10 0 0,1 34,26 Z" />
+    <!-- Geometric D + ledger bars in obsidian -->
+    <path
+        android:fillColor="#0B0E12"
+        android:pathData="M39,39 L53,39 C62,39 68,45 68,54 C68,63 62,69 53,69 L39,69 Z M47,46 L47,62 L52.5,62 C57.2,62 60,58.8 60,54 C60,49.2 57.2,46 52.5,46 Z" />
+    <!-- Accent coin dot -->
+    <path
+        android:fillColor="#F1F4F8"
+        android:pathData="M72,39 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+</vector>

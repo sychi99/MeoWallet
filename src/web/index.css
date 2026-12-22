@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+:root {
+  /* Kawaii Cat Cafe — Strawberry Milk & Warm Cream Theme (Default) */
+  --bg-canvas: #fff6f0;
+  --bg-mesh:
+    radial-gradient(circle at 12% 10%, rgba(255, 182, 199, 0.42) 0px, transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(255, 220, 174, 0.44) 0px, transparent 44%),
+    radial-gradient(circle at 82% 84%, rgba(186, 240, 220, 0.36) 0px, transparent 46%),
+    radial-gradient(circle at 14% 86%, rgba(226, 206, 255, 0.34) 0px, transparent 44%),
+    radial-gradient(rgba(232, 168, 178, 0.22) 1.3px, transparent 1.3px),
+    linear-gradient(155deg, #fff9f5 0%, #fff3ec 55%, #fff6f8 100%);
+  --bg-mesh-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 26px 26px, 100% 100%;
+
+  --bg-rail: rgba(255, 251, 248, 0.97);
+  --bg-surface: rgba(255, 253, 251, 0.96);
+  --bg-surface-solid: #fffdfb;
+  --bg-subtle: #fff2eb;
+  --bg-header-cream: #fff4e8;
+  --bg-hover: #ffeae0;
+
+  --border-hairline: #f2dcd4;
+  --border-strong: #f6a8bc;
+  --glass-shadow:
+    0 10px 26px rgba(154, 88, 74, 0.08),
+    0 2px 6px rgba(154, 88, 74, 0.04);
+  --glass-hero-bg:
+    linear-gradient(135deg, #ffe7ee 0%, #fff3e2 52%, #fffaf2 100%);
+
+  --text-primary: #452b27;
+  --text-secondary: #76544d;
+  --text-muted: #9e7b73;
+
+  --accent-primary: #ff6b8b;
+  --accent-primary-end: #ff8ea5;
+  --accent-primary-lip: #df4c6d;
+
+  --accent-aqua: #ffa94d;
+  --accent-aqua-end: #ff8c5a;
+  --accent-aqua-lip: #d97236;
+  --accent-aqua-soft: rgba(255, 169, 77, 0.18);
+
+  --accent-emerald: #1ea87c;
+  --accent-emerald-soft: #e3f9f0;
+  --accent-discord: #a67cff;
+  --accent-discord-soft: #f2ebff;
+  --accent-amber: #d97b16;
+  --accent-amber-soft: #fff2db;
+  --accent-red: #e8486f;
+  --accent-red-soft: #ffe6ed;
+  --accent-sky-soft: #e8f4ff;
+
+  --shadow-popover: 0 18px 40px rgba(128, 66, 62, 0.16), 0 0 0 2px #f2dcd4;
+  --shadow-dock: 0 14px 32px rgba(138, 72, 68, 0.18), 0 0 0 2px #f2dcd4;
+}
+
+html.dark {
+  /* Cozy Midnight Neko Cafe — Warm Espresso & Sakura Night */
+  --bg-canvas: #211923;
+  --bg-mesh:
+    radial-gradient(circle at 14% 12%, rgba(255, 118, 152, 0.20) 0px, transparent 46%),
+    radial-gradient(circle at 86% 16%, rgba(255, 184, 118, 0.16) 0px, transparent 44%),
+    radial-gradient(circle at 78% 84%, rgba(92, 225, 184, 0.14) 0px, transparent 46%),
+    radial-gradient(circle at 18% 84%, rgba(182, 146, 255, 0.16) 0px, transparent 46%),
+    radial-gradient(rgba(255, 198, 212, 0.08) 1.3px, transparent 1.3px),
+    linear-gradient(155deg, #1d161f 0%, #261d29 55%, #231b27 100%);
+  --bg-mesh-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 26px 26px, 100% 100%;
+
+  --bg-rail: rgba(38, 29, 41, 0.97);
+  --bg-surface: rgba(48, 37, 52, 0.95);
+  --bg-surface-solid: #302534;
+  --bg-subtle: rgba(255, 224, 232, 0.07);
+  --bg-header-cream: rgba(255, 200, 175, 0.10);
+  --bg-hover: rgba(255, 196, 212, 0.14);
+
+  --border-hairline: rgba(255, 206, 218, 0.16);
+  --border-strong: rgba(255, 138, 168, 0.50);
+  --glass-shadow:
+    0 14px 34px rgba(10, 6, 12, 0.42),
+    inset 0 1px 0 rgba(255, 225, 232, 0.10);
+  --glass-hero-bg:
+    linear-gradient(135deg, rgba(255, 118, 152, 0.22) 0%, rgba(56, 42, 60, 0.92) 52%, rgba(255, 186, 128, 0.18) 100%);
+
+  --text-primary: #fff4ef;
+  --text-secondary: #dcc6c2;
+  --text-muted: #ae9394;
+
+  --accent-primary: #ff7c9c;
+  --accent-primary-end: #ff9eb5;
+  --accent-primary-lip: #c94c6c;
+
+  --accent-aqua: #ffb266;
+  --accent-aqua-end: #ff926b;
+  --accent-aqua-lip: #c96a35;
+  --accent-aqua-soft: rgba(255, 178, 102, 0.18);
+
+  --accent-emerald: #52dfb2;
+  --accent-emerald-soft: rgba(82, 223, 178, 0.16);
+  --accent-discord: #bfa3ff;
+  --accent-discord-soft: rgba(191, 163, 255, 0.18);
+  --accent-amber: #ffca6b;
+  --accent-amber-soft: rgba(255, 202, 107, 0.18);
+  --accent-red: #ff7c98;
+  --accent-red-soft: rgba(255, 124, 152, 0.18);
+  --accent-sky-soft: rgba(140, 198, 255, 0.18);
+
+  --shadow-popover: 0 20px 44px rgba(8, 4, 10, 0.58), 0 0 0 1.5px rgba(255, 196, 212, 0.18);
+  --shadow-dock: 0 16px 36px rgba(8, 4, 10, 0.58), 0 0 0 1.5px rgba(255, 196, 212, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-canvas);
+  background-image: var(--bg-mesh);
+  background-size: var(--bg-mesh-size);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+.font-kawaii {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', 'Nunito', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--accent-red-soft);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Kawaii Cozy Card */
+.surface-panel {
+  background: var(--bg-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 2px solid var(--border-hairline);
+  border-radius: 26px;
+  box-shadow: var(--glass-shadow);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+/* Kawaii Hero Card (Strawberry Milk & Cream) */
+.glass-hero {
+  background: var(--glass-hero-bg);
+  border: 2px solid var(--border-hairline);
+  border-radius: 30px;
+  box-shadow: var(--glass-shadow);
+}
+
+/* Soft Inner Pill / Tile */
+.surface-subtle {
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border-hairline);
+  border-radius: 18px;
+}
+
+/* Navigation Surfaces */
+.glass-rail {
+  background: var(--bg-rail);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-dock {
+  background: var(--bg-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 2px solid var(--border-hairline);
+  box-shadow: var(--shadow-dock);
+}
+
+/* Cozy Rounded Input */
+.input-field {
+  background: var(--bg-surface-solid);
+  border: 2px solid var(--border-hairline);
+  color: var(--text-primary);
+  border-radius: 18px;
+  font-weight: 600;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.input-field::placeholder {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  background: var(--bg-surface-solid);
+  box-shadow: 0 0 0 4px var(--accent-red-soft);
+}
+
+/* Squishy Tactile Strawberry Primary Button */
+.btn-primary {
+  background: linear-gradient(180deg, var(--accent-primary-end) 0%, var(--accent-primary) 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 3.5px solid var(--accent-primary-lip);
+  border-radius: 999px;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 6px 16px rgba(255, 107, 139, 0.28);
+  transition: transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 9px 20px rgba(255, 107, 139, 0.34);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1.5px) scale(0.98);
+  box-shadow: 0 3px 8px rgba(255, 107, 139, 0.25);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Soft Cream Secondary Pill Button */
+.btn-secondary {
+  background: var(--bg-surface-solid);
+  color: var(--text-primary);
+  border: 2px solid var(--border-hairline);
+  border-bottom-width: 3px;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Honey-Peach Tactile Button (QRIS) */
+.btn-aqua {
+  background: linear-gradient(180deg, var(--accent-aqua) 0%, var(--accent-aqua-end) 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 3.5px solid var(--accent-aqua-lip);
+  border-radius: 999px;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(255, 140, 90, 0.28);
+  transition: transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 150ms ease;
+}
+
+.btn-aqua:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.btn-aqua:active:not(:disabled) {
+  transform: translateY(1.5px) scale(0.98);
+}
+
+.btn-danger {
+  background: var(--accent-red-soft);
+  color: var(--accent-red);
+  border: 2px solid rgba(232, 72, 111, 0.35);
+  border-bottom-width: 3px;
+  border-radius: 999px;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 600;
+  transition: filter 150ms ease, transform 140ms ease;
+}
+
+.btn-danger:hover:not(:disabled) {
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+}
+
+/* Kawaii Micro-Animations */
+@keyframes kawaii-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes kawaii-pop {
+  0% {
+    transform: scale(0.86);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes kawaii-heart-rise {
+  0% {
+    transform: translateY(4px) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-22px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes kawaii-tail-wag {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+.animate-kawaii-float {
+  animation: kawaii-float 3.4s ease-in-out infinite;
+}
+
+.animate-kawaii-pop {
+  animation: kawaii-pop 280ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-kawaii-heart {
+  animation: kawaii-heart-rise 900ms ease-out forwards;
+}
+
+.animate-kawaii-tail {
+  transform-origin: 18px 42px;
+  animation: kawaii-tail-wag 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kawaii-float,
+  .animate-kawaii-pop,
+  .animate-kawaii-heart,
+  .animate-kawaii-tail {
+    animation: none;
+  }
+}
+
+select.input-field {
+  min-height: 40px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Native select options readability on dark/light themes */
+select option {
+  background-color: var(--bg-surface-solid);
+  color: var(--text-primary);
+}
